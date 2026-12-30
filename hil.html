@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Work in progress: BMP390 sensor emulation for Cornell Rocketry flight software."
+    />
+    <title>Flight software sensor emulator | Cayden Shi</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="wrap nav" aria-label="Main navigation">
+        <a class="wordmark" href="index.html">Cayden Shi<span>.</span></a>
+        <div class="nav-links">
+          <a href="index.html#work">Projects</a
+          ><a href="mailto:cys45@cornell.edu">Contact ↗</a>
+        </div>
+      </nav>
+    </header>
+    <main class="wrap">
+      <header class="case-head reveal">
+        <a class="back" href="index.html#work">← All projects</a>
+        <div class="eyebrow">Cornell Rocketry · In development</div>
+        <h1>Flight software sensor emulator</h1>
+        <p class="lede">
+          I am developing a hardware-in-the-loop bench testing system to
+          reproduce the BMP390 pressure sensor behavior expected by embedded
+          flight software.
+        </p>
+      </header>
+      <div class="case-layout">
+        <aside class="toc" aria-label="On this page">
+          <span class="meta">In this project</span><a href="#goal">Objective</a
+          ><a href="#design">Proposed architecture</a
+          ><a href="#validation">Engineering questions & next steps</a>
+        </aside>
+        <article class="article">
+          <section id="goal">
+            <h2>Objective</h2>
+            <p>
+              Enable controlled, repeatable tests of sensor-driver behavior
+              without requiring a physical pressure sensor or a flight
+              environment for every test.
+            </p>
+            <div class="note">
+              Status: early development and learning. Hardware is available; the
+              implementation and validation results are not yet complete.
+            </div>
+          </section>
+          <section id="design">
+            <h2>Proposed architecture</h2>
+            <div class="diagram">
+              <div class="node">
+                <b>Pico 2 · Controller</b
+                ><small>Sensor driver / test firmware</small>
+              </div>
+              <span class="connector" aria-hidden="true">↔</span>
+              <div class="node">
+                <b>SPI</b><small>Register reads and writes</small>
+              </div>
+              <span class="connector" aria-hidden="true">↔</span>
+              <div class="node">
+                <b>Pico 2 · Emulator</b><small>Rust · BMP390 behavior</small>
+              </div>
+            </div>
+            <p>
+              The intended approach is to reproduce the register-level behavior
+              expected by the real BMP390 driver, including configuration
+              handling and SPI transaction semantics. This architecture is
+              planned, not a claim of completed implementation.
+            </p>
+          </section>
+          <section id="validation">
+            <h2>Engineering questions & next steps</h2>
+            <ul>
+              <li>Investigate register behavior and SPI timing constraints.</li>
+              <li>
+                Separate the logical sensor model from the transport layer where
+                practical.
+              </li>
+              <li>Investigate RP2350A versus RP2350B compatibility.</li>
+              <li>
+                Validate driver behavior using controlled inputs and repeatable
+                tests.
+              </li>
+            </ul>
+            <p>
+              Technical evidence will be added as implementation and validation
+              progress. Team-owned code and materials are not included.
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+    <footer class="wrap footer">
+      <span>© Cayden Shi · Cornell Engineering</span>
+      <div class="links">
+        <a href="https://github.com/caydenshi">GitHub ↗</a
+        ><a href="https://linkedin.com/in/cayden-shi">LinkedIn ↗</a
+        ><a href="mailto:cys45@cornell.edu">Email ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>
